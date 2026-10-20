@@ -57,6 +57,8 @@ docker compose -f deploy/docker-compose.yml up -d            # read-only FS, non
 
 ## Develop
 
+Building from source needs **Node.js 22.13+** (pdf.js, Vitest and others require it). The built release still runs on Node 18+.
+
 ```bash
 npm ci              # uses your internal registry if .npmrc points at it (NFR-8)
 npm run dev         # http://localhost:5173 with hot reload
