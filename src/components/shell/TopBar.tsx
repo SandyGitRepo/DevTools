@@ -5,11 +5,15 @@ import { appConfig } from '../../config/app.config';
 export default function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const p = usePrefs();
   return (
-    <header className="no-print flex h-14 shrink-0 items-center gap-3 border-b border-primary/30 bg-[var(--surface-glass)] px-4 backdrop-blur-md lg:px-6">
+    <header
+      data-section="top_bar"
+      className="no-print flex h-14 shrink-0 items-center gap-3 border-b border-primary/30 bg-[var(--surface-glass)] px-4 backdrop-blur-md lg:px-6"
+    >
       <p className="hidden truncate font-hud text-[11px] uppercase tracking-[0.25em] text-muted md:block">{appConfig.tagline}</p>
       <button
         type="button"
         onClick={onOpenPalette}
+        data-track="open_search"
         className="ml-auto flex w-full max-w-sm items-center gap-2 rounded border border-primary/40 bg-[var(--surface-strong)] px-3 py-1.5 text-sm text-muted hover:border-cyan"
         aria-label="Search tools (Ctrl+K)"
       >
@@ -20,6 +24,7 @@ export default function TopBar({ onOpenPalette }: { onOpenPalette: () => void })
       <button
         type="button"
         onClick={prefs.toggleReduceMotion}
+        data-track="toggle_motion"
         className="hud-btn hud-btn-ghost px-2"
         aria-pressed={p.reduceMotion}
         aria-label={p.reduceMotion ? 'Enable animations' : 'Reduce motion'}
@@ -30,6 +35,7 @@ export default function TopBar({ onOpenPalette }: { onOpenPalette: () => void })
       <button
         type="button"
         onClick={prefs.toggleTheme}
+        data-track="toggle_theme"
         className="hud-btn hud-btn-ghost px-2"
         aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         title="Toggle theme"

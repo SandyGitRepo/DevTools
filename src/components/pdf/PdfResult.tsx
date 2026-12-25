@@ -57,6 +57,7 @@ export default function PdfResult({ files, zipName = 'pdfs.zip', note }: { files
             type="button"
             className="hud-btn hud-btn-accent"
             onClick={() => downloadBlob(new Blob([file.bytes as BlobPart], { type: 'application/pdf' }), file.name)}
+            data-track="save_file"
           >
             <Download size={15} aria-hidden="true" /> Download{files.length > 1 ? ' this file' : ''}
           </button>
@@ -65,6 +66,7 @@ export default function PdfResult({ files, zipName = 'pdfs.zip', note }: { files
               type="button"
               className="hud-btn"
               onClick={async () => downloadBlob(new Blob([(await pdfOps.zipFiles(files)) as BlobPart], { type: 'application/zip' }), zipName)}
+              data-track="save_all"
             >
               <FileArchive size={15} aria-hidden="true" /> Download all (ZIP)
             </button>

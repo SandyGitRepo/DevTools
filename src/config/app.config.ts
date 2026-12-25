@@ -4,7 +4,7 @@
  */
 export const appConfig = {
   name: 'DevToolkit',
-  tagline: 'Developer utilities · zero data egress',
+  tagline: 'Developer utilities · your data stays with you',
   /** Path relative to the site root; replace public/logo.svg or point elsewhere. */
   logoUrl: './logo.svg',
   supportContact: 'github.com/SandyGitRepo/DevTools/issues',

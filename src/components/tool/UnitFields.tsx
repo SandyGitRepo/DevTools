@@ -57,6 +57,7 @@ export default function UnitFields({
                 className="hud-btn px-2"
                 disabled={!shown}
                 aria-label={`Copy ${u.label}`}
+                data-track="copy_text"
                 onClick={async () => {
                   if (await copyText(shown)) {
                     setCopied(u.id);

@@ -6,6 +6,7 @@ import MiniSearch from 'minisearch';
 import { BookOpen, Check, Copy, Play, Printer, Search, UserRound, CalendarCheck, Tag } from 'lucide-react';
 import ToolShell from '../../components/tool/ToolShell';
 import { parseSheet, tryTargets, type Sheet } from '../../lib/cheatsheets/parse';
+import { trackName } from '../../registry/tools';
 import { handoff } from '../../state/handoff';
 import { copyText } from '../../lib/files';
 import { highlight } from './highlight';
@@ -204,6 +205,7 @@ export default function CheatSheetTool() {
                 <button
                   type="button"
                   onClick={() => open(s.id)}
+                  data-track={`sheet_${trackName(s.id)}`}
                   aria-current={s.id === sheet.id ? 'page' : undefined}
                   className={`flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-sm ${
                     s.id === sheet.id ? 'bg-primary/25 text-fg shadow-[inset_2px_0_0_rgb(var(--hud-cyan))]' : 'text-muted hover:bg-primary/10 hover:text-fg'

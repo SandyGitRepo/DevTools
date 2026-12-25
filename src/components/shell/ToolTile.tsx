@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Server, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { moduleById, type ToolMeta } from '../../registry/tools';
+import { moduleById, trackName, type ToolMeta } from '../../registry/tools';
 import { prefs, usePrefs } from '../../state/prefs';
 
 export default function ToolTile({ tool }: { tool: ToolMeta }) {
@@ -14,6 +14,8 @@ export default function ToolTile({ tool }: { tool: ToolMeta }) {
     <motion.div whileHover={reduceMotion ? undefined : { y: -2 }} transition={{ duration: 0.15 }} className="relative">
       <Link
         to={`/tool/${tool.id}`}
+        data-track={`tool_${trackName(tool.id)}`}
+        data-track-type="card"
         className={`hud-panel group flex h-full flex-col gap-1.5 p-3.5 pr-9 transition-shadow hover:shadow-[0_0_18px_rgb(var(--hud-cyan)/0.3)] ${
           planned ? 'opacity-60' : ''
         }`}
@@ -36,6 +38,7 @@ export default function ToolTile({ tool }: { tool: ToolMeta }) {
       <button
         type="button"
         onClick={() => prefs.toggleFavourite(tool.id)}
+        data-track={`favourite_${trackName(tool.id)}`}
         className="absolute right-2 top-2.5 rounded p-1 text-muted hover:text-accent"
         aria-label={fav ? `Remove ${tool.name} from favourites` : `Add ${tool.name} to favourites`}
         aria-pressed={fav}

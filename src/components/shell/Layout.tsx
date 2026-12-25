@@ -1,16 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { startAnalytics, trackPageView } from '../../analytics';
 import { usePrefs } from '../../state/prefs';
 import NavRail from './NavRail';
 import TopBar from './TopBar';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
+import { ConsentBanner } from './Consent';
+
+// Set only in the build for sandeeplokhande.com; every other build leaves analytics out (docs/analytics.md)
+const ANALYTICS_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
 
 export default function Layout() {
   const p = usePrefs();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const location = useLocation();
+  const main = useRef<HTMLElement>(null);
 
   // Theme + reduce-motion classes on <html>
   useEffect(() => {
@@ -19,6 +25,18 @@ export default function Layout() {
     root.classList.toggle('light', p.theme === 'light');
     root.classList.toggle('reduce-motion', p.reduceMotion);
   }, [p.theme, p.reduceMotion]);
+
+  // Open each page at its top, not where the last one was scrolled to
+  useLayoutEffect(() => {
+    main.current?.scrollTo(0, 0); // in braces: Chrome returns a Promise here, which React would take for a clean-up function
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (ANALYTICS_ID) startAnalytics(ANALYTICS_ID);
+  }, []);
+  useEffect(() => {
+    if (ANALYTICS_ID) trackPageView();
+  }, [location.pathname]);
 
   // Pause background animation when the tab is hidden (UI-1)
   useEffect(() => {
@@ -64,9 +82,10 @@ export default function Layout() {
       <NavRail />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onOpenPalette={() => setPaletteOpen(true)} />
-        <main id="main" className="min-h-0 flex-1 overflow-auto px-4 pb-6 pt-4 lg:px-6">
+        <main id="main" ref={main} className="min-h-0 flex-1 overflow-auto px-4 pb-6 pt-4 lg:px-6">
           <Outlet />
         </main>
+        {ANALYTICS_ID && <ConsentBanner />}
         <Footer />
       </div>
       {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}

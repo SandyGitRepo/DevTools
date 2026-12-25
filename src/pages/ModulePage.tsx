@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { moduleById, toolsInModule } from '../registry/tools';
+import { moduleById, toolsInModule, trackName } from '../registry/tools';
 import ToolTile from '../components/shell/ToolTile';
 import NotFound from './NotFound';
 
@@ -8,7 +8,7 @@ export default function ModulePage() {
   const mod = moduleById(moduleId);
   if (!mod) return <NotFound />;
   return (
-    <div className="mx-auto max-w-[1600px] space-y-5">
+    <div className="mx-auto max-w-[1600px] space-y-5" data-section={`module_${trackName(mod.id)}`}>
       <header className="flex items-center gap-3">
         <mod.icon size={26} className="text-cyan" aria-hidden="true" />
         <div>

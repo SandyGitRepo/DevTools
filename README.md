@@ -66,6 +66,7 @@ npm test            # unit + known-answer tests (Vitest)
 npm run lint        # ESLint (no eval/new Function allowed in app code)
 npm run typecheck
 npm run build       # → dist/
+npm run build:live  # → dist/ for sandeeplokhande.com only, with analytics (docs/analytics.md)
 npm start           # serve dist/ with production headers on :8080
 npm run test:e2e    # every tool in installed Edge under the production CSP
 npm run release     # all gates + build + release/devtoolkit-<version>.zip
@@ -118,7 +119,7 @@ Add `try` after the language (```` ```json try ````) to give a snippet a **Try i
 
 - ~90% of tools run in the browser; nothing is uploaded. Server-side tools (PDF protect/unlock/compress, Phase 2) process in memory and keep nothing.
 - Strict CSP: `script-src 'self' 'wasm-unsafe-eval'` — no inline scripts, no `eval`. All assets self-hosted (no CDN). Works offline after first load (PWA).
-- No cookies, no analytics, no content logging. Logs are metadata only.
+- No cookies, no analytics, no content logging. Logs are metadata only. One exception: the public copy on sandeeplokhande.com can use Google Analytics if a visitor accepts, and never sends what people type or load. See [docs/analytics.md](docs/analytics.md).
 - Every production dependency is checked against a permissive licence allow-list (`npm run licenses`, see `LICENSES.md`).
 
 Details: [docs/threat-model.md](docs/threat-model.md) · [docs/architecture.md](docs/architecture.md) · [docs/runbook.md](docs/runbook.md)

@@ -26,6 +26,7 @@ Browser (user's device)                           Server (private VM / container
 | `src/components/shell/` | Layout, nav rail, top bar, command palette, footer.                                                             |
 | `src/state/`            | Preferences (localStorage: tool IDs and flags only) and one-shot in-memory hand-off between tools.              |
 | `server/`               | `server.mjs` (Node), `pdf-api.mjs` (qpdf jobs) and `serve.py` (Python fallback, static only).                   |
+| `src/analytics.ts`      | Google Analytics, only in the copy on sandeeplokhande.com ([analytics.md](analytics.md)).                       |
 | `src/workers/`          | `pdf.worker.ts` — pdf-lib operations off the main thread; `src/lib/pdf/client.ts` is its promise facade.        |
 | `src/components/pdf/`   | PDF loader, lazy pdf.js thumbnails, page grid (select / drag / rotate), result preview.                         |
 | `content/cheatsheets/`  | Cheat sheets as Markdown (front matter + `## cards`), bundled at build time via `import.meta.glob`.             |

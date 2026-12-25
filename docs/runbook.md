@@ -14,7 +14,7 @@ Health check: `GET /api/health` → `{"status":"ok","pdfService":true,"qpdf":"12
 
 1. Verify the new zip's SHA-256 against its `.sha256` file.
 2. Unzip next to the current version, stop the old one, start the new one (blue-green: run the new one on another port, switch the proxy, then stop the old one).
-3. Users get the new version on their next page load; the service worker updates automatically.
+3. The service worker downloads the new version by itself. Users see it when they open DevToolkit again after closing all its tabs; until then they keep the old one.
 
 ## Logs
 

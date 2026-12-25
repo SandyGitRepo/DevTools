@@ -93,6 +93,32 @@ check('SEC-H10', 'A05', 'Static assets carry the same headers, correct MIME, imm
 const nf = await raw(PORT, 'GET', '/does-not-exist');
 check('SEC-H11', 'A05', '404 page carries headers and no stack trace', nf.status === 404 && nf.headers['content-security-policy'] && !/at .*\.mjs|Error:/.test(nf.body.toString()), nf.status);
 
+log('\n## Analytics (docs/analytics.md)');
+/** Every outside address that a policy allows, as "directive address". */
+const outside = (policy) =>
+  policy.split('; ').flatMap((d) => {
+    const [directive, ...sources] = d.split(' ');
+    return sources.filter((s) => !/^('|data:|blob:)/.test(s)).map((s) => `${directive} ${s}`);
+  });
+check('SEC-H12', 'A05', 'No analytics in the build, and no outside address allowed', !home.body.includes('<meta name="analytics"') && !outside(csp).length, outside(csp).join(', ') || 'this is a build:live build');
+const liveDist = fs.mkdtempSync(path.join(os.tmpdir(), 'dtk-live-'));
+fs.writeFileSync(path.join(liveDist, 'index.html'), '<!doctype html><meta name="analytics" content="G-TEST123456">');
+const sLive = startNode(PORT + 6, { DIST_DIR: liveDist });
+await wait(1200);
+const liveCsp = (await raw(PORT + 6, 'GET', '/')).headers['content-security-policy'] || '';
+sLive.p.kill();
+fs.rmSync(liveDist, { recursive: true, force: true });
+const google = [
+  'script-src https://www.googletagmanager.com',
+  'img-src https://www.googletagmanager.com',
+  'img-src https://*.google-analytics.com',
+  'connect-src https://www.googletagmanager.com',
+  'connect-src https://*.google-analytics.com',
+  'connect-src https://*.google.com',
+];
+const closed = google.reduce((policy, entry) => policy.replace(` ${entry.split(' ')[1]}`, ''), liveCsp);
+check('SEC-H13', 'A05', 'A build with analytics allows Google Analytics and changes nothing else', outside(liveCsp).join() === google.join() && closed === csp, outside(liveCsp).join(', '));
+
 log('\n## Path traversal (A01)');
 const traversal = [
   '/../package.json',

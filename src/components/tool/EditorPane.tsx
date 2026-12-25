@@ -105,13 +105,21 @@ export default function EditorPane({
                 type="button"
                 className="hud-btn hud-btn-ghost px-2 py-1 text-xs"
                 onClick={() => fileRef.current?.click()}
+                data-track="open_file"
                 title="Open a file (or drag one here)"
               >
                 <FolderOpen size={14} aria-hidden="true" /> Open
               </button>
             </>
           )}
-          <button type="button" className="hud-btn hud-btn-ghost px-2 py-1 text-xs" onClick={doCopy} disabled={!value} aria-label={`Copy ${title}`}>
+          <button
+            type="button"
+            className="hud-btn hud-btn-ghost px-2 py-1 text-xs"
+            onClick={doCopy}
+            disabled={!value}
+            aria-label={`Copy ${title}`}
+            data-track="copy_text"
+          >
             {copied ? <Check size={14} className="text-success" aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
             {copied ? 'Copied' : 'Copy'}
           </button>
@@ -120,6 +128,7 @@ export default function EditorPane({
               type="button"
               className="hud-btn hud-btn-ghost px-2 py-1 text-xs"
               onClick={() => downloadBlob(value, downloadName)}
+              data-track="save_file"
               disabled={!value}
               aria-label={`Download ${title}`}
             >
@@ -135,6 +144,7 @@ export default function EditorPane({
           <button
             type="button"
             className="text-cyan underline"
+            data-track="open_suggested_tool"
             onClick={() => {
               handoff.set(suggestion.toolId, value);
               navigate(`/tool/${suggestion.toolId}`);

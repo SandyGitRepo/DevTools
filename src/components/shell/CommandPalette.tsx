@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, CornerDownLeft } from 'lucide-react';
-import { moduleById, searchTools } from '../../registry/tools';
+import { moduleById, searchTools, trackName } from '../../registry/tools';
 
 export default function CommandPalette({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState('');
@@ -30,8 +30,8 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
-    } else if (e.key === 'Enter' && results[active]) {
-      go(results[active].id);
+    } else if (e.key === 'Enter') {
+      listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.click(); // the same path as a mouse click
     }
   };
 
@@ -41,6 +41,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search tools"
+        data-section="search_palette"
         className="hud-panel w-full max-w-xl bg-[var(--surface-strong)]"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
@@ -69,6 +70,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
                 key={tool.id}
                 id={`opt-${tool.id}`}
                 data-idx={i}
+                data-track={`palette_${trackName(tool.id)}`}
                 role="option"
                 aria-selected={i === active}
                 onMouseEnter={() => setActive(i)}

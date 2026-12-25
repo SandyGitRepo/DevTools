@@ -1,15 +1,26 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { loadEnv, type Plugin } from 'vite';
 
 // Relative base so the built app works from any sub-path (e.g. https://tools.example.com/devtoolkit/).
 import pkg from './package.json' with { type: 'json' };
 
-export default defineConfig({
+/** Set for the copy at sandeeplokhande.com only (docs/analytics.md). */
+const analyticsId = (mode: string) => loadEnv(mode, import.meta.dirname).VITE_GA_MEASUREMENT_ID;
+
+/** Marks a build that has analytics, so that the server allows Google's addresses for it and for no other. */
+const analyticsMarker = (id: string): Plugin => ({
+  name: 'analytics-marker',
+  transformIndexHtml: () => (id ? [{ tag: 'meta', attrs: { name: 'analytics', content: id }, injectTo: 'head' }] : []),
+});
+
+export default defineConfig(({ mode }) => ({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
     react(),
+    analyticsMarker(analyticsId(mode)),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',
@@ -27,6 +38,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,woff2,wasm,ttf,bcmap,pfb,icc}'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
+        // Google's requests pass through this worker. Those sent as a page closes could get lost with the page (seen
+        // with browser tools attached), so the worker sends them itself.
+        runtimeCaching: analyticsId(mode) ? [{ urlPattern: /^https:\/\/[\w-]+\.google-analytics\.com\//, method: 'POST', handler: 'NetworkOnly' }] : [],
       },
     }),
   ],
@@ -46,4 +60,4 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
   },
-});
+}));

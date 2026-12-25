@@ -65,6 +65,7 @@ export default function FileDrop({
         multiple={multiple}
         className="hidden"
         data-testid="file-input"
+        data-track="choose_file"
         onChange={(e) => {
           deliver(e.target.files);
           e.target.value = '';

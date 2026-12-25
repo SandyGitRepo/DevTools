@@ -8,6 +8,9 @@
  *
  * Optional: QPDF_BUNDLE_DIR=<unzipped qpdf release> bundles qpdf (Apache-2.0) as bin/qpdf so the
  * server-side PDF tools work out of the box (the server finds it automatically).
+ *
+ * A build with analytics (`npm run build:live`, docs/analytics.md) is named devtoolkit-<version>-live.zip,
+ * so that it is never published as the release.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,13 +76,15 @@ if (qpdfDir) {
   console.log(`  Bundled qpdf from ${base}`);
 }
 
+const live = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8').includes('<meta name="analytics"');
+const zipName = `${name}${live ? '-live' : ''}.zip`;
 const zip = zipSync(files);
 const outDir = path.join(root, 'release');
 fs.mkdirSync(outDir, { recursive: true });
-const out = path.join(outDir, `${name}.zip`);
+const out = path.join(outDir, zipName);
 fs.writeFileSync(out, zip);
 const sha = crypto.createHash('sha256').update(zip).digest('hex');
-fs.writeFileSync(`${out}.sha256`, `${sha}  ${name}.zip\n`);
+fs.writeFileSync(`${out}.sha256`, `${sha}  ${zipName}\n`);
 
 console.log(`\n  Created ${path.relative(root, out)}  (${(zip.length / 1048576).toFixed(1)} MB, ${Object.keys(files).length} files)`);
 console.log(`  SHA-256 ${sha}\n`);

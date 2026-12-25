@@ -582,6 +582,8 @@ export const tools: ToolMeta[] = [
 export const toolById = (id: string | undefined) => tools.find((x) => x.id === id);
 export const moduleById = (id: string | undefined) => modules.find((m) => m.id === id);
 export const toolsInModule = (id: ModuleId) => tools.filter((x) => x.module === id);
+/** An id as used in data-track and data-section names, which are snake_case (docs/analytics.md). */
+export const trackName = (id: string) => id.replaceAll('-', '_');
 
 /** Simple ranked search across name, keywords, description and FR-ID. */
 export function searchTools(query: string): ToolMeta[] {

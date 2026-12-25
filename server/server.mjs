@@ -37,16 +37,21 @@ if (!fs.existsSync(path.join(ROOT, 'index.html'))) {
 }
 
 // ---------- Security headers (A02, A03, A05, A07) ----------
+// No outside address is allowed, except Google Analytics in a build made with `npm run build:live` (docs/analytics.md).
+const hasAnalytics = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('<meta name="analytics"');
+const GOOGLE_TAG = hasAnalytics ? ' https://www.googletagmanager.com' : '';
+const GOOGLE_ANALYTICS = hasAnalytics ? ' https://*.google-analytics.com' : '';
+const GOOGLE = hasAnalytics ? ' https://*.google.com' : '';
 const CSP = [
   "default-src 'self'",
   // 'wasm-unsafe-eval' permits compiling WebAssembly (hash-wasm, Java parser); it does NOT allow JS eval.
-  "script-src 'self' 'wasm-unsafe-eval'",
+  `script-src 'self' 'wasm-unsafe-eval'${GOOGLE_TAG}`,
   "worker-src 'self' blob:",
   // Monaco and Framer Motion set inline style attributes; no inline <script> is ever allowed.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${GOOGLE_TAG}${GOOGLE_ANALYTICS}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${GOOGLE_TAG}${GOOGLE_ANALYTICS}${GOOGLE}`,
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",

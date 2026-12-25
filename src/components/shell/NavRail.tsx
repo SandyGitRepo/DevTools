@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { ChevronsLeft, ChevronsRight, LayoutDashboard, Info } from 'lucide-react';
-import { modules } from '../../registry/tools';
+import { modules, trackName } from '../../registry/tools';
 import { prefs, usePrefs } from '../../state/prefs';
 import { appConfig } from '../../config/app.config';
 
@@ -34,11 +34,12 @@ export default function NavRail() {
   return (
     <nav
       aria-label="Modules"
+      data-section="nav"
       className={`no-print flex shrink-0 flex-col border-r border-primary/30 bg-[var(--surface-glass)] backdrop-blur-md transition-[width] duration-200 ${
         collapsed ? 'w-16' : 'w-60'
       }`}
     >
-      <NavLink to="/" className="flex h-14 items-center gap-2.5 border-b border-primary/30 px-3" aria-label={`${appConfig.name} home`}>
+      <NavLink to="/" className="flex h-14 items-center gap-2.5 border-b border-primary/30 px-3" aria-label={`${appConfig.name} home`} data-track="nav_brand">
         <img src={appConfig.logoUrl} alt="" className="h-8 w-8 shrink-0" />
         {!collapsed && (
           <span className="font-hud text-base font-bold tracking-widest text-fg">
@@ -47,20 +48,20 @@ export default function NavRail() {
         )}
       </NavLink>
       <div className="flex-1 space-y-1 overflow-y-auto p-2">
-        <NavLink to="/" end className={linkClass(collapsed)} title="Mission control">
+        <NavLink to="/" end className={linkClass(collapsed)} title="Mission control" data-track="nav_home">
           <LayoutDashboard size={18} aria-hidden="true" />
           {!collapsed && <span>Mission Control</span>}
         </NavLink>
         <div className="my-2 border-t border-primary/20" />
         {modules.map((m) => (
-          <NavLink key={m.id} to={`/module/${m.id}`} className={linkClass(collapsed)} title={m.name}>
+          <NavLink key={m.id} to={`/module/${m.id}`} className={linkClass(collapsed)} title={m.name} data-track={`nav_${trackName(m.id)}`}>
             <m.icon size={18} aria-hidden="true" />
             {!collapsed && <span>{m.name}</span>}
             {collapsed && <span className="sr-only">{m.name}</span>}
           </NavLink>
         ))}
         <div className="my-2 border-t border-primary/20" />
-        <NavLink to="/about" className={linkClass(collapsed)} title="About & privacy">
+        <NavLink to="/about" className={linkClass(collapsed)} title="About & privacy" data-track="nav_about">
           <Info size={18} aria-hidden="true" />
           {!collapsed && <span>About & Privacy</span>}
         </NavLink>
@@ -69,6 +70,7 @@ export default function NavRail() {
         <button
           type="button"
           onClick={prefs.toggleNav}
+          data-track="nav_collapse"
           className="m-2 flex items-center justify-center gap-2 rounded p-2 text-muted hover:bg-primary/10 hover:text-fg"
           aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
           aria-expanded={!collapsed}

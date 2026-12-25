@@ -69,7 +69,7 @@ The portal has eight modules with 60+ tools, plus a cheat sheet library; 90% of 
 - **FR-C5** Global search / command palette (Ctrl+K) to jump to any tool.
 - **FR-C6** Favourites and recent tools are saved in browser localStorage only — tool names, never content.
 - **FR-C7** A "Clear all" button wipes input, output and memory for that tool.
-- **FR-C8** A visible "Processed locally — nothing leaves your device" badge on client-side tools, and "Processed on internal server, not stored" on server-side tools.
+- **FR-C8** A visible "Processed locally — your data stays on your device" badge on client-side tools, and "Processed on internal server, not stored" on server-side tools.
 
 ### 3.1 Formatters and validators
 
@@ -262,7 +262,7 @@ Having no login does not remove the need for security. The main risks are malici
 | NFR-2 | Capacity | 500 concurrent users on server-side tools with 2 pods; horizontal autoscale to 6 |
 | NFR-3 | Availability | 99.5% during business hours (9:00–21:00 IST); client-side tools keep working after first load if the server is down (PWA cache) |
 | NFR-4 | Browser support | Chrome and Edge, last 2 versions; Firefox best-effort |
-| NFR-5 | Privacy | No cookies, no analytics, no content logging; privacy note on the About page |
+| NFR-5 | Privacy | No cookies, no analytics, no content logging; privacy note on the About page. Exception: the public copy on sandeeplokhande.com may use Google Analytics once a visitor accepts ([analytics.md](analytics.md)) |
 | NFR-6 | Maintainability | TypeScript strict mode; ESLint + Prettier; each tool is a self-contained plugin folder, so a new tool can be added in under 1 day |
 | NFR-7 | Deployment | Single Docker image (Nginx serving the static build + a small API service); Helm chart for EKS or docker-compose for a VM; blue-green deploy |
 | NFR-8 | Offline install | All npm/pip packages mirrored in an internal registry (Nexus/Artifactory); the build works without internet |

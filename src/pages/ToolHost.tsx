@@ -20,7 +20,7 @@ class ToolErrorBoundary extends Component<{ children: ReactNode; toolName: strin
           <AlertTriangle className="mx-auto mb-3 text-danger" size={32} aria-hidden="true" />
           <h2 className="mb-2 text-lg">{this.props.toolName} hit an unexpected error</h2>
           <p className="mb-4 text-sm text-muted">The rest of DevToolkit is unaffected. Reload the tool to continue.</p>
-          <button type="button" className="hud-btn" onClick={() => this.setState({ error: null })}>
+          <button type="button" className="hud-btn" onClick={() => this.setState({ error: null })} data-track="reload_tool">
             Reload tool
           </button>
         </div>
@@ -63,7 +63,7 @@ export default function ToolHost() {
         <p className="mb-5 text-sm text-muted">
           Scheduled for <span className="text-warn">Phase {tool.phase}</span> ({tool.frId}).
         </p>
-        <Link to="/" className="hud-btn">
+        <Link to="/" className="hud-btn" data-track="back_home">
           Back to Mission Control
         </Link>
       </div>
